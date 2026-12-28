@@ -1,0 +1,14 @@
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Bitmap Heap Scan on pin_trades  (cost=4.32..23.27 rows=5 width=22) (actual time=0.015..0.015 rows=0 loops=1)
+   Recheck Cond: ((buyer_handle = 'collector_42'::text) AND (status = 'pending'::text))
+   Buffers: shared hit=2
+   ->  Bitmap Index Scan on idx_pin_trades_pending_buyer  (cost=0.00..4.32 rows=5 width=0) (actual time=0.009..0.009 rows=0 loops=1)
+         Index Cond: (buyer_handle = 'collector_42'::text)
+         Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=90 read=1
+ Planning Time: 0.779 ms
+ Execution Time: 0.073 ms
+(10 rows)
+

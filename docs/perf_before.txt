@@ -1,0 +1,12 @@
+                                               QUERY PLAN                                               
+--------------------------------------------------------------------------------------------------------
+ Seq Scan on pin_trades  (cost=0.00..2387.00 rows=5 width=22) (actual time=5.803..5.804 rows=0 loops=1)
+   Filter: ((status = 'pending'::text) AND (buyer_handle = 'collector_42'::text))
+   Rows Removed by Filter: 100000
+   Buffers: shared hit=887
+ Planning:
+   Buffers: shared hit=69
+ Planning Time: 0.458 ms
+ Execution Time: 5.848 ms
+(8 rows)
+
